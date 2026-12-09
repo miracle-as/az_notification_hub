@@ -19,11 +19,14 @@ let package = Package(
     ],
     targets: [
         // TODO: Right now we can't use direct package deps because of https://github.com/Azure/azure-notificationhubs-ios/issues/150
-        // binaryTarget can be removed once problem is fixed. 
+        // binaryTarget can be removed once problem is fixed.
+        // The official 3.1.5 zip contains an absolute symlink (/Users/matthewp/...) in its macOS slice that
+        // current macOS/Xcode refuse to extract. This is the same SDK, rebuilt with only the iOS device and
+        // simulator slices (xcodebuild -create-xcframework), hosted as a release asset on our fork.
         .binaryTarget(
             name: "azure-notificationhubs-ios",
-            url: "https://github.com/Azure/azure-notificationhubs-ios/releases/download/3.1.5/WindowsAzureMessaging-SDK-Apple-XCFramework-3.1.5.zip",
-            checksum: "2e87b74a2959d01024458eb337c36cec8ab8d853b3e9c70077f9f6aa935c5007"
+            url: "https://github.com/miracle-as/az_notification_hub/releases/download/azure-notificationhubs-ios-3.1.5-ios-only/WindowsAzureMessaging-iOS-3.1.5.xcframework.zip",
+            checksum: "1b47c0e743c89402b19f60a4a2d06c69f25e74af1eaea249c753835ac9ccd7e9"
         ),
         .target(
             name: "az_notification_hub",
